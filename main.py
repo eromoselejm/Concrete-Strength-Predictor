@@ -1,11 +1,9 @@
 import streamlit as st
 import joblib as jb
 from sklearn.ensemble import RandomForestRegressor
-from sklearn.linear_model import LinearRegression
 import joblib as jb
 
-model1 = jb.load("concrete_prediction_model1")
-model2 = jb.load("concrete_prediction_model2")
+model = jb.load("concrete_prediction_model2")
 
 st.title("Concrete Strength Predictor")
 
@@ -22,7 +20,5 @@ with st.form("registration_form", clear_on_submit=False):
     submitted = st.form_submit_button("Predict")
 
 if submitted:
-    prediction1 = model1.predict([[cement, bfs, fa, water, sp, ca, fa, age]])
-    prediction2 = model2.predict([[cement, bfs, fa, water, sp, ca, fa, age]])
-    st.subheader(f"Predicted Concrete Compressive Strength of Linear Regression Model: {prediction1[0]:.2f} MPa")
-    st.subheader(f"Predicted Concrete Compressive Strength of Random Forest Regressor Model: {prediction2[0]:.2f} MPa")
+    prediction = model.predict([[cement, bfs, fa, water, sp, ca, fa, age]])
+    st.subheader(f"Predicted Concrete Compressive Strength: {prediction[0]:.2f} MPa")
