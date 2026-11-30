@@ -23,5 +23,5 @@ with st.form("registration_form", clear_on_submit=False):
 
 if submitted:
     prediction1 = model1.predict([[cement, bfs, fa, water, sp, ca, fa, age]])
-    prediction2 = model1.predict([[cement, bfs, fa, water, sp, ca, fa, age]])
+    prediction2 = model2.predict([[cement, bfs, fa, water, sp, ca, fa, age]])
     st.title(f"Predicted Concrete Compressive Strength: {prediction2[0]:.2f} MPa")
