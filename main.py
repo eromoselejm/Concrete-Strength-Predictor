@@ -19,7 +19,7 @@ with st.form("registration_form", clear_on_submit=False):
     fa = st.number_input("Fine Aggregate", min_value=0.0, value=0.0)
     age = st.number_input("Age", min_value=0.0, value=0.0)
 
-    submitted = st.form_submit_button("Submit Registration")
+    submitted = st.form_submit_button("Predict")
 
 if submitted:
     prediction1 = model1.predict([[cement, bfs, fa, water, sp, ca, fa, age]])
