@@ -24,5 +24,4 @@ with st.form("registration_form", clear_on_submit=False):
 if submitted:
     prediction1 = model1.predict([[cement, bfs, fa, water, sp, ca, fa, age]])
     prediction2 = model1.predict([[cement, bfs, fa, water, sp, ca, fa, age]])
-    st.subheader(f"Predicted Concrete Compressive Strength of Linear Regression Model: {prediction1[0]:.2f} MPa")
-    st.subheader(f"Predicted Concrete Compressive Strength of Random Forest Regressor Model: {prediction2[0]:.2f} MPa")
+    st.title(f"Predicted Concrete Compressive Strength: {prediction2[0]:.2f} MPa")
